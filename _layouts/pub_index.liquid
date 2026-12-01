@@ -1,6 +1,8 @@
 ---
 ---
-{%- assign link = entry.website | default: entry.html | default: entry.pdf -%}
+{%- assign arxiv_url = nil -%}
+{%- if entry.arxiv -%}{%- assign arxiv_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' -%}{%- endif -%}
+{%- assign link = entry.website | default: entry.html | default: entry.pdf | default: arxiv_url -%}
 {%- assign num = index | prepend: '0' | slice: -2, 2 -%}
 <article class="entry" data-index="R{{ num }}" data-meta="{{ entry.year }}">
   {% if entry.preview %}
